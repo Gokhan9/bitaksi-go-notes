@@ -1,0 +1,36 @@
+kaynak link : https://sonra.io/csv-vs-json-vs-xml/
+
+En basit format olan CVS, tablo verileri için özel olarak tasarlanmıştır. Minimal yapısı sayesinde okunması ve yazılması kolaydır ve veri bilimi, 
+yapay zeka ve makine öğrenimi gibi alanlarda ve elektronik tabloların kullanıldığı hemen hemen her alanda yaygın olarak kullanılır.
+
+CSV, Basit bir tablo yapısına sahip bir metin dosyasıdır. İçerisinde ki satırlar, ayırıcılarla (en yaygın virgül) ayrılmış kayıtları ve sütunları
+temsil eder. CSV'in iç içe geçmiş ve hiyerarşik veriler gibi gibi karmaşık yapıları işleyememe nedeni, basitliğidir.
+
+Yaygın CSV Kullanımları
+-Bilimsel Veri Analizi ve Makine Öğrenmesi
+Araştırmacılar, veri bilimcileri ve makine öğrenimi mühendisleri, veri kümelerini depolamak ve paylaşmak için CSV'yi temel dosya biçimi olarak kullanıyor.
+
+-Veri Göçü ve Entegrasyonu
+CSV Formatı, genellikle verileri eski bir veritabanından AWS veya Azure gibi modern bir bulut platformuna aktarmak için kullanılan bir ara formattır.
+CSV dosyaları, çeşitli kaynaklardan gelen verileri MySQL, PostgreSQL gibi veritabanlarına veya platformlara ya da Snowflake gibi bir veri ambarına entegre etmek 
+için kolayca bir araya getirmenizi sağlayabilir.
+
+-Finansal Raporlama ve Analiz
+Finans veya fintech alanında uygulama geliştiren geliştiriciler, bu uygulamaların potansiyel kullanıcılarının çoğunun işlem kayıtları veya bütçeler gibi finansal verileri 
+yönetmek için zaten CSV dosyalarına güvendiğini bilir.
+
+
+CVS ARTILARI
+1-CSV dosyaları kolaylıkla oluşturulabilir ve çoğu yazılım ve sistemle uyumludur.
+2-Bunları sizin ve benim (insanlar) için özel bir yazılıma ihtiyaç duymadan okumak ve düzenlemek kolaydır.
+3-CSV'ler, düz metin olmaları ve karmaşıklık içermemeleri nedeniyle hızlı okuma ve işleme olanağı sağlar.
+4-CSV dosyaları, büyük veri kümelerini JSON ve XML'den daha kompakt bir biçimde temsil edebilir ve bu sayede daha küçük dosyalara olanak tanır.
+5-CSV dosyaları, yaygın olarak kullanılan Microsoft Excel ve Google Sheets ile iyi çalışır.
+
+
+CVS EKSİLERİ
+1-Hiyerarşik veya iç içe geçmiş veriler için uygun değillerdir ve meta veri desteğinden yoksundurlar.
+2-CSV'lerde veri türü desteği bulunmadığından yanlış yorumlamalara yol açabilir.
+3-Verilere yorum veya açıklama ekleyemezsiniz.
+4-CSV'deki veri alanlarında virgül kullanırsanız karışıklığa neden olabilirsiniz çünkü virgüller değer ayrımı için kullanılır.
+5-Zayıf birlikte çalışabilirlik nedeniyle API'lerle iyi çalışmazlar.

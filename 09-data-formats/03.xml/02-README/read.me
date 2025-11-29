@@ -1,0 +1,90 @@
+-Daha önce de belirttiğim gibi, XML veri formatı karmaşık veri yapılarını temsil edebilir. Bunu, her veri parçasının tanımlayıcı etiketlerle çevrelendiği ve 
+farklı öğeler arasındaki ilişkileri yansıtan ağaç benzeri bir yapı oluşturduğu hiyerarşik, etiket tabanlı bir yaklaşımla yapar.
+-Bu kendini tanımlayan özellik, ayrıntılı meta veriler ve tanımlı veri ilişkileri sunarak, farklı sistemlerde çalışması gereken uygulamalar için son derece uygundur.
+-Bu avantajlara rağmen, XML, ayrıntılı sözdizimi, çok sayıda etiket kullanımı ve daha büyük ve karmaşık dosyalar nedeniyle zorlu bir dildir.
+
+
+XML Veri Dosyası Örneği
+
+<?xml version="1.0" encoding="UTF-8"?>
+<ElectionResults>
+<City>
+<Name>Springfield</Name>
+<State>IL</State>
+<ElectionYear>2024</ElectionYear>
+<Candidate>
+<Name>Emily Carter</Name>
+<Party>Unity Party</Party>
+<Votes>16500</Votes>
+<Percentage>58%</Percentage>
+</Candidate>
+<Candidate>
+<Name>Daniel Lee</Name>
+<Party>Renewal Party</Party> <Votes>12000</Votes>
+<Percentage>42%</Percentage>
+</Candidate>
+</City>
+<City>
+<Name>Greenville</Name>
+<State>SC</State>
+<ElectionYear>2024</ElectionYear>
+<Candidate>
+<Name>Emily Carter</Name>
+<Party>Unity Party</Party>
+<Votes>18000</Votes>
+<Percentage>56%</Percentage>
+</Candidate>
+<Candidate>
+<Name>Daniel Lee</Name>
+<Party>Renewal Party</Party> <Votes>14000</Votes>
+<Percentage>44%</Percentage>
+</Candidate>
+</City>
+</ElectionResults>
+
+
+-İç içe XML yapısı bu küçük veri kümesi için aşırı karmaşık görünebilir, ancak öğeler arasındaki ilişkileri gösterir.
+-Buradaki XML, seçim sonuçlarını bilgileri hiyerarşik olarak düzenleyerek temsil eder. İlk dosya, isteğe bağlı bilgiler sağlayan XML bildirimini (en üstte) içerir.
+-Seçim sonuçları , şehrin adı, eyaleti ve seçim yılı gibi ayrıntıları içeren bir <City> öğesinde şehre göre gruplandırılır. Her adayın adını, 
+partisini, oylarını ve yüzdesini içeren iç içe geçmiş <Candidate> öğelerini fark edebilirsiniz.
+
+-JSON örneğindeki daha az iç içe geçmiş yapıyla karşılaştırıldığında , bu XML daha hiyerarşik bir yaklaşım benimsiyor.
+
+
+Yaygın XML Kullanımları:
+-SOAP Protokolü
+-Güvenlik açısından kritik uygulamalar
+-Sağlık sektörü – HL7 Standardı
+-XML bir yapılandırma dosyası olarak
+
+<?xml version="1.0" encoding="UTF-8"?>
+<configuration>
+    <server>
+        <port>8080</port>
+    </server>
+    <database>
+        <url>jdbc:mysql://localhost:3306/mydb</url>
+        <username>user5</username>
+        <password>passXYZ</password>
+    </database>
+</configuration>
+
+
+
+XML ARTILARI
+
+-XML, veri alışverişi için tutarlı bir format sağlar ve endüstri standartlarına sahip sistemler arasında tekdüzelik için idealdir. 
+-XML, standartlaştırılmış meta veri sözdizimi gibi hiyerarşik veri yapılarını destekler.
+-XSD'ler ve DTD'ler (veya eski şemalar) gibi şemalarla sağlam doğrulamanın avantajlarından yararlanabilirsiniz.
+-XML, XSD ile doğrulama ve güvenlik için iyi olan zengin veri tiplerini tanımlar.
+-Yapıları ve yetenekleri, gerektiğinde güvenli, karmaşık ve güvenilir kurumsal ortamlar için kullanılan SOAP protokolü için idealdir.
+
+
+XML EKSİLERİ
+
+-Kapsamlı etiketleme nedeniyle XML dosyaları, JSON'un kompakt yapısı ve CSV'nin basit, etiketsiz biçimiyle karşılaştırıldığında büyük ve ayrıntılıdır.
+-Özellikle CSV ve JSON ile karşılaştırıldığında, veri boyutu arttıkça depolama ihtiyaçlarınız önemli ölçüde artacaktır.
+-Özellikle yoğun iç içe geçmiş mimarilerde XML'i anlamanız daha zor olacaktır.
+-Kapsamlı işaretlemenin ayrıştırılması daha zor olduğundan, iletim ve işleme süreleri daha yavaş olur.
+-JSON'un daha küçük yapısı ve daha hızlı işlenmesi nedeniyle, JSON, "RESTful" servislerinde XML'den daha yaygındır.
+-Bazı alanlarda hala yaygın olarak kullanılmasına rağmen, uzun söz dizimi ve daha büyük boyutu, basit veri değişim senaryoları için JSON'dan daha az verimli olmasını sağlıyor.

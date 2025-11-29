@@ -1,0 +1,114 @@
+-JSON, modern web geliştirmede yaygın olarak kullanılan ve verileri depolamak ve sunucular ile istemciler arasında iletmek için mükemmel bir veri biçimidir.
+-Nesneler ve diziler halinde düzenlenmiş bir anahtar ve değer çifti yapısına sahiptir.
+-İnternetin görünmeyen kahramanlarıdır ve her oturum açtığınızda sizin için çalışırlar.
+-Yapılandırma dosyaları, veri depolama ve API entegrasyonları için kullanışlılar.
+-Yerel JavaScript entegrasyonuyla sunduğu çok yönlülük, istemciler ve sunucular arasındaki iletişim yönetimini kolaylaştırıyor.
+-CSV'den farklı olarak JSON, XML'den daha az yer kaplarken hiyerarşik ve iç içe geçmiş yapıları destekliyor.
+
+
+JSON Veri Dosyası ÖRNEĞİ
+
+[
+{
+"City": "Springfield",
+"State": "IL",
+"Election Year": "2024",
+"Candidate Name": "Emily Carter",
+"Party": "Unity Party",
+"Votes": 16500,
+"Percentage": "58%"
+},
+{
+"City": "Springfield",
+"State": "IL",
+"Election Year": "2024",
+"Candidate Name": "Daniel Lee",
+"Party": "Renewal Party",
+"Votes": 12000,
+"Percentage": "42%"
+},
+{
+"City": "Greenville",
+"State": "SC",
+"Election Year": "2024",
+"Candidate Name": "Emily Carter",
+"Party": "Unity Party",
+"Votes": 18000,
+"Percentage": "56%"
+},
+{
+"City": "Greenville",
+"State": "SC",
+"Election Year": "2024",
+"Candidate Name": "Daniel Lee",
+"Party": "Renewal Party",
+"Votes": 14000,
+"Percentage": "44%"
+}
+]
+
+-Veriler, süslü parantezler { } içine alınmış bir nesne koleksiyonu olarak yapılandırılmıştır. Her nesne, boyut ve ilgili değeri tanımlayan anahtar ve değer çiftleri içerir.
+-Bu nesne dizisi, köşeli parantezlerle [ ] işaretlenmiştir . JSON, birden fazla veri kümesini temiz ve yapılandırılmış bir biçimde işleyebilir ve bu da 
+verilerin ayrıştırılmasını ve analiz edilmesini kolaylaştırır.
+-JSON ile verileri birden fazla şekilde yapılandırabilirsiniz. Çeşitli anahtar adlandırma kurallarını kullanarak verileri iç içe geçirebilir ve 
+veri kümemize uygun veri türleri seçebiliriz.
+- Ayrıca, JSON'ınıza meta veriler ekleyerek izlemeyi ve yönetmeyi kolaylaştırabilirsiniz.
+
+
+Özetle, JSON, veri dosyası formatı dünyasının SUV'sidir. Kullanımı kolaydır, oldukça hızlıdır ve içine buzdolabı koyamasanız da, çeşitli eşyaları kolayca taşıyabilir.
+
+
+
+Yaygın JSON kullanımları:
+1-Web geliştirme, API'ler ve RESTful Servisleri
+
+- Verileri internet üzerinden veya bir web uygulamasından diğerine taşıyacaksanız, JSON tercih edilen yöntemdir. Ayrıca, iyi yapılandırılmış formatı Logstash ve Elasticsearch
+gibi izleme ve analiz sağlayan araçlarla entegre olduğundan, izleme ve analize olanak tanıyan günlük kaydı için de sıklıkla kullanılır.
+
+Bilinen bir örnek, tweet'ler gibi verileri sunucuları ve üçüncü taraf uygulamaları arasında JSON formatında ileten Twitter (şimdiki adıyla X) API'sidir.
+
+
+
+ÖRNEK: Basit bir Tweet'in nesne olarak temsil edildiğini görmek için resmi X Geliştirici Platformu'nun Veri Sözlüğündeki şu örneğe bakın:
+
+{
+   "created_at": "Thu Apr 06 15:24:15 +0000 2017",
+   "id_str": "850006245121695744",
+   "text": "1\/ Today we\u2019re sharing our vision for the future of the Twitter API platform!\nhttps:\/\/t.co\/XweGngmxlP",
+   "user": {
+     "id": 2244994945,
+     "name": "Twitter Dev",
+     "screen_name": "TwitterDev",
+     "location": "Internet",
+     "URL": "https:\/\/dev.twitter.com\/",
+     "description": "Your official source for Twitter Platform news, updates & events. Need technical help? Visit https:\/\/twittercommunity.com\/ \u2328\ufe0f #TapIntoTwitter"
+    }
+}
+
+2-Yapılandırma Dosyası olarak JSON
+
+Basit ama güçlü, insanlar için erişilebilir ve makineler için verimli.
+
+3-NoSQL Veritabanları
+
+- JSON'un önceden tanımlanmış bir şeması olmadığından, dinamik ve gelişen veri modelleri için tasarlanmış "MongoDB, Firebase ve CouchDB" 
+gibi belge tabanlı NoSQL veritabanları için idealdir. Bu esneklik, gönderiler ve yorumlar gibi kullanıcı tarafından oluşturulan içeriklerin 
+uyarlanabilirlik gerektirdiği sosyal medya platformları gibi uygulamalar için kullanışlıdır.
+
+
+
+JSON ARTILARI
+
+- JSON, web teknolojileri ve API'ler arasında yaygın olarak uyumludur ve benimsenir.
+- JavaScript tarafından doğal olarak desteklenir.
+- XML ile karşılaştırıldığında JSON, geniş bir topluluk desteğine ve daha düşük bir öğrenme eğrisine sahiptir.
+- Modern veritabanlarında SQL'de XML ve CSV'den daha yaygın olarak kullanılmaktadır.
+- JSON, hiyerarşik ve iç içe yapıları destekler ancak XML'den daha az yer kaplar.
+
+JSON EKSİLERİ
+
+- CSV'ye kıyasla daha az okunabilir (daha karmaşık dosyalar için) ve hızlı anlaşılması daha zordur.
+- JSON, büyük veri kümeleri için CSV'den daha yavaş ayrıştırılabilir, ancak XML için durum böyle değildir.
+- CSV'ye kıyasla karmaşıklığı ve iç içe geçmiş yapısı nedeniyle yüksek ek yük.
+- XML'den daha sınırlı Veri Türleri.
+- JSON şemaları mevcut olsa da, yaygın olarak kullanılmazlar ve XSD'nin sahip olduğu desteğe sahip değillerdir.

@@ -1,0 +1,1 @@
+{"OrderID":0,"Customer":{"ID":1,"Name":"Gökhan CÖMERT"},"Product":{"ID":101,"Name":"Laptop","Price":24000.99},"Quantity":2}

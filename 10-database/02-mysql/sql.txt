@@ -1,0 +1,43 @@
+Table Structure : product
+
+    id
+    name
+    price
+    quantity
+    status
+
+Dummy Data
+    id          5
+    name        Laptop
+    price       240
+    quantity    5
+    status      false
+
+
+
+
+
+PROCEDURE
+
+DELIMITER $$
+
+CREATE PROCEDURE findBetween(IN minPrice DECIMAL(10,2), IN maxPrice DECIMAL(10,2))
+BEGIN
+    SELECT * FROM product WHERE price BETWEEN minPrice AND maxPrice;
+END $$
+
+
+CREATE PROCEDURE spFindAll()
+BEGIN
+    SELECT * FROM product;
+END $$
+
+
+CREATE PROCEDURE findByStatus(IN pstatus TINYINT)
+BEGIN
+    SELECT * FROM product WHERE status = pstatus;
+END $$
+
+DELIMITER ;
+
+CALL spFindAll()
