@@ -1,11 +1,12 @@
 //*
+//*   WORKER POOL + CHANNEL + GOROUTINES ÖRNEĞİ
 //*
 
 package main
 
 import (
-	"crypto/rand"
 	"fmt"
+	"math/rand"
 	"sync"
 	"time"
 )
@@ -17,33 +18,34 @@ type Task struct {
 	CreatedOn time.Time
 }
 
+// task'ın çalışmasını sağlayan metod, rastgele bir süre bekleyip işlemi tamamlanmış olarak işaretliyoruz.
 func (t *Task) Run() {
 
-	sleep := rand.Int63n(1000)
-	//delaying the execution for the sake of example
-	time.Sleep(time.Duration(sleep) * time.Millisecond)
-	t.Status = "completed"
+	sleep := rand.Int63n(1000)                          //* 0-1000 ms arası gecikme
+	time.Sleep(time.Duration(sleep) * time.Millisecond) // örnek amaçlı geçikme.
+	t.Status = "completed"                              // İş tamamlandı olarak işaretleniyor
 }
 
-// * wg is used to wait for the program to finish all the goroutines
+// * wg: Bütün worker goroutineleri bitene kadar bekletir.
 var wg sync.WaitGroup
 
+// * kaç worker çalışacağı..
 const noOfWorkers = 3
 
 // * main is the entry point for all go program
 func main() {
 
-	//* create a buffered channel to manage the task queue
+	//* İş kuyruğunu yönetmek için "BUFFERED CHANNEL" oluşturduk.
+	//* 10 Task sığabilir.
 	taskQueue := make(chan *Task, 10)
 
-	// Launc goroutines to handle the works.
-	// the worker process is distributing with the value of noOfWorkers constant
+	// "Worker" goroutinelerini başlatıyoruz, "noOfWorkers" kadar goroutine açılacak.
 	wg.Add(noOfWorkers)
 	for gr := 1; gr <= noOfWorkers; gr++ {
-		go worker(taskQueue, gr)
+		go worker(taskQueue, gr) // Her worker kendine özel bir ID alır
 	}
 
-	// Add tasks into the buffered channels
+	// "BUFFERED" kanalına 10 adet task gönderdik.
 	for i := 1; i <= 10; i++ {
 		taskQueue <- &Task{
 			Id:        i,
@@ -52,15 +54,14 @@ func main() {
 		}
 	}
 
-	//Close the channel
+	//task gönderildikten sonra kanal kapatılır.
 	close(taskQueue)
 
-	// wait for all the work to get done.
+	// tüm workerların bitmesini bekler.
 	wg.Wait()
 }
 
-// workes is launched as a goroutine to process tasks from
-// the buffered channel
+// "worker func:" her worker bir goroutine olarak çalışır, bu worker gelen taskları sırayla işler. "taskQueue" sadece okunabilir (<-chan) olarak alınıyor.
 func worker(taskQueue <-chan *Task, workerId int) {
 
 	defer wg.Done()
